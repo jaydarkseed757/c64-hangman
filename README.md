@@ -79,9 +79,11 @@ hangman.asm          the whole game: setup, game loop, word picker, drawing,
 words.asm            generated: 4,286 words, plain text (normal build)
 words_xl.asm         generated: 7,419 words, 5-bit packed (XL build)
 tools/gen_words.py   builds the word lists
-wordsrc/             google-10000-english-no-swears.txt, the source word list
+wordsrc/             google-10000-english-no-swears.txt, the source word list,
+                     and its terms
 docs/screenshots/    the pictures above
 Makefile
+LICENSE              MIT (the game, not the word list)
 ```
 
 ## How it works
@@ -126,3 +128,14 @@ and jingles for the title, a win and a loss. Tempo comes from the KERNAL
 jiffy clock, which runs at 60 Hz on both PAL and NTSC. Each voice uses the
 same attack, decay and release rate, so the SID's envelope-counter
 ("ADSR delay") bug can't swallow short notes.
+
+## License
+
+The game (code, sound and screens) is under the [MIT License](LICENSE).
+
+The word list is not. It comes from
+[google-10000-english](https://github.com/first20hours/google-10000-english),
+whose terms permit educational and personal/research use and advise against
+commercial use without a license from the Linguistic Data Consortium. That
+includes the words inside the built programs. See
+[wordsrc/LICENSE.md](wordsrc/LICENSE.md).
