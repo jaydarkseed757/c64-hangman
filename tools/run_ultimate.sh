@@ -4,7 +4,7 @@
 # storage: a PRG is DMA-loaded and RUN, a D64 is mounted from memory on
 # drive A.
 #
-#   ULT_HOST      address of the Ultimate       (default 192.168.10.148)
+#   ULT_HOST      address of the Ultimate       (default 192.168.10.109)
 #   ULT_FILE      file to send                  (default build/hangman.prg)
 #                 a .prg is loaded and RUN (POST /v1/runners:run_prg);
 #                 a .d64 is mounted on drive A (POST /v1/drives/a:mount) and the
@@ -17,7 +17,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-HOST="${ULT_HOST:-192.168.10.148}"
+HOST="${ULT_HOST:-192.168.10.109}"
 FILE="${ULT_FILE:-build/hangman.prg}"
 AUTH=()
 [[ -n "${ULT_PASSWORD:-}" ]] && AUTH=(-H "X-Password: $ULT_PASSWORD")
