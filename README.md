@@ -2,8 +2,8 @@
 
 A hangman game for the Commodore 64, written in 6502 assembly (ACME).
 It draws straight to screen memory, plays SID sounds and jingles, and
-comes in two sizes: a normal build with 4,290 words and an **XL** build
-that packs 7,565 words into the RAM under the BASIC ROM.
+comes in two sizes: a normal build with 4,286 words and an **XL** build
+that packs 7,419 words into the RAM under the BASIC ROM.
 
 Author: JDC
 
@@ -76,8 +76,8 @@ Override the tools with `ACME=`, `X64=`, `C1541=` or `EXOMIZER=`.
 ```
 hangman.asm          the whole game: setup, game loop, word picker, drawing,
                      title screen, SID sound engine, songs and screen data
-words.asm            generated: 4,290 words, plain text (normal build)
-words_xl.asm         generated: 7,565 words, 5-bit packed (XL build)
+words.asm            generated: 4,286 words, plain text (normal build)
+words_xl.asm         generated: 7,419 words, 5-bit packed (XL build)
 tools/gen_words.py   builds the word lists
 wordsrc/             google-10000-english-no-swears.txt, the source word list
 docs/screenshots/    the pictures above
@@ -88,8 +88,8 @@ Makefile
 
 **Memory.** The program starts at `$0801` with a BASIC `SYS 2061` line.
 Code and data come first, then the word list. The normal build ends at
-`$9DBF`, just below the BASIC ROM at `$A000`. The XL build switches the
-BASIC ROM out (`$01 = $36`) and ends at `$AFDF`, with room to spare
+`$9DC8`, just below the BASIC ROM at `$A000`. The XL build switches the
+BASIC ROM out (`$01 = $36`) and ends at `$AD08`, with room to spare
 before the I/O area at `$D000`. The assembler stops with an error if
 either list grows past its limit.
 
@@ -97,8 +97,9 @@ either list grows past its limit.
 (COMMODORE, KERNAL, DATASETTE, ...) and then the most common 5-12 letter
 words from the
 [google-10000-english](https://github.com/first20hours/google-10000-english)
-list, skipping web junk like HTTP and JAVASCRIPT, until a byte budget is
-used up.
+list until a byte budget is used up. Its `SKIP` lists leave out web junk,
+site and drug names, and adult words; add to them and run `make words` to
+drop more.
 
 * Normal build: each word is ASCII capitals plus a 0 byte.
 * XL build: each letter is 5 bits (A=1 ... Z=26) and 0 ends a word, so a

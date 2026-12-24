@@ -11,7 +11,7 @@
 #   make run-d64  build the disk image and boot it like a real C64:
 #                 LOAD"*",8,1 from the emulated 1541, unpack, run
 #   make xl       build build/hangman-xl.prg: every word in the list
-#                 (~7,500), 5-bit packed, using the RAM under BASIC ROM
+#                 (~7,400), 5-bit packed, using the RAM under BASIC ROM
 #   make run-xl   build and autostart the XL PRG in x64sc
 #   make ultimate send build/hangman.prg to the C64 Ultimate over its REST
 #                 API and RUN it (tools/run_ultimate.sh; ULT_HOST,

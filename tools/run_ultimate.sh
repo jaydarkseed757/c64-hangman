@@ -47,6 +47,14 @@ call() {    # call METHOD PATH [FILE]
     fi
 }
 
+done_msg() {    # report success, but only if something was really sent
+    if [[ -n "${ULT_DRY:-}" ]]; then
+        echo "ultimate: dry run finished, nothing sent"
+    else
+        echo "ultimate: $1"
+    fi
+}
+
 if [[ -n "${ULT_DRY:-}" ]]; then
     echo "ultimate: dry run, $HOST not contacted"
 else
@@ -60,12 +68,12 @@ fi
 case "$FILE" in
     *.prg)
         call POST /v1/runners:run_prg "$FILE"
-        echo "ultimate: $FILE loaded and RUN"
+        done_msg "$FILE loaded and RUN"
         ;;
     *.d64)
         call POST "/v1/drives/a:mount?type=d64&mode=readonly" "$FILE"
         call PUT /v1/machine:reset
-        echo "ultimate: $FILE mounted on drive A, machine reset: LOAD\"*\",8,1 then RUN"
+        done_msg "$FILE mounted on drive A, machine reset: LOAD\"*\",8,1 then RUN"
         ;;
     *)
         echo "ultimate: $FILE is neither a .prg nor a .d64" >&2
